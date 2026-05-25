@@ -1,0 +1,38 @@
+{
+  "title": "Industrial IoT Machine Health",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Machine Health Score",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "query": "from(bucket: \"machine-health\") |> range(start: -15m) |> filter(fn: (r) => r._measurement == \"machine_health\" and r._field == \"health_score\")"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Temperature and Vibration",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "query": "from(bucket: \"machine-health\") |> range(start: -15m) |> filter(fn: (r) => r._measurement == \"machine_health\" and (r._field == \"temperature_c\" or r._field == \"vibration_mm_s\"))"
+        }
+      ]
+    }
+  ]
+}
