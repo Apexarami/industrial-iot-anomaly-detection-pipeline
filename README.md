@@ -114,20 +114,7 @@ INFLUX_ORG=demo-org
 INFLUX_BUCKET=machine-health
 ```
 
-## Resume version
 
-**Industrial IoT Anomaly Detection Pipeline**
-
-**Goal:**  
-Develop a real time monitoring pipeline for detecting abnormal machine behavior from industrial sensor streams.
-
-**Description:**  
-- Built an MQTT based sensor pipeline for streaming machine temperature, vibration, current, pressure, and speed values.  
-- Implemented anomaly detection using rule based checks and an Isolation Forest model for machine health scoring.  
-- Added Docker Compose setup with Mosquitto, InfluxDB, and Grafana for time series monitoring and dashboard visualization.
-
-**Tools:**  
-Python, MQTT, Paho MQTT, scikit learn, Pandas, InfluxDB, Grafana, Docker Compose, Pytest, GitHub Actions
 
 ## Limitations
 
